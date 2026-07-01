@@ -45,11 +45,11 @@
       .c-card:nth-child(3n+1){animation-range:entry 2% entry 34%}
       .c-card:nth-child(3n+2){animation-range:entry 8% entry 40%}
       .c-card:nth-child(3n+3){animation-range:entry 14% entry 46%}
-      div[style*="repeat(4,1fr)"] image-slot{animation:revealUp linear both;animation-timeline:view()}
-      div[style*="repeat(4,1fr)"] image-slot:nth-child(1){animation-range:entry 0% entry 30%}
-      div[style*="repeat(4,1fr)"] image-slot:nth-child(2){animation-range:entry 6% entry 36%}
-      div[style*="repeat(4,1fr)"] image-slot:nth-child(3){animation-range:entry 12% entry 42%}
-      div[style*="repeat(4,1fr)"] image-slot:nth-child(4){animation-range:entry 18% entry 48%}
+      .grid-4 image-slot{animation:revealUp linear both;animation-timeline:view()}
+      .grid-4 image-slot:nth-child(1){animation-range:entry 0% entry 30%}
+      .grid-4 image-slot:nth-child(2){animation-range:entry 6% entry 36%}
+      .grid-4 image-slot:nth-child(3){animation-range:entry 12% entry 42%}
+      .grid-4 image-slot:nth-child(4){animation-range:entry 18% entry 48%}
     }
   }
 
@@ -58,8 +58,8 @@
   .c-card:hover{transform:translateY(-5px)!important;box-shadow:0 22px 44px rgba(61,58,50,0.13)!important}
 
   /* ── gallery hover ── */
-  div[style*="repeat(4,1fr)"] image-slot{transition:transform .45s cubic-bezier(.22,.7,.2,1),box-shadow .45s,filter .4s}
-  div[style*="repeat(4,1fr)"] image-slot:hover{transform:translateY(-8px) scale(1.02)!important;box-shadow:0 22px 44px rgba(61,58,50,0.18);filter:brightness(1.04)}
+  .grid-4 image-slot{transition:transform .45s cubic-bezier(.22,.7,.2,1),box-shadow .45s,filter .4s}
+  .grid-4 image-slot:hover{transform:translateY(-8px) scale(1.02)!important;box-shadow:0 22px 44px rgba(61,58,50,0.18);filter:brightness(1.04)}
 
   /* ── button micro-interactions ── */
   a,button{-webkit-tap-highlight-color:transparent}
@@ -80,50 +80,47 @@
 
   /* ── tablet (≤960px) ── */
   @media(max-width:960px){
-    div[style*="1.05fr 0.95fr"],
-    div[style*="0.95fr 1.05fr"],
-    div[style*="1fr 1.1fr"]{grid-template-columns:1fr!important;gap:34px!important}
-    div[style*="repeat(3,1fr)"]{grid-template-columns:1fr 1fr!important;gap:18px!important}
-    div[style*="repeat(4,1fr)"]{grid-template-columns:1fr 1fr!important;gap:14px!important}
+    .grid-hero,.grid-2,.area-box{grid-template-columns:1fr!important;gap:34px!important}
+    .grid-3{grid-template-columns:1fr 1fr!important;gap:18px!important}
+    .grid-4{grid-template-columns:1fr 1fr!important;gap:14px!important}
     #hero-h1{font-size:42px!important}
-    /* reset pricing card lift */
-    div[style*="translateY(-8px)"]{transform:none!important}
+    .price-pop{transform:none!important}
+    .area-box{padding:40px 34px!important}
   }
 
   /* ── mobile (≤620px) ── */
   @media(max-width:620px){
-    div[style*="repeat(3,1fr)"]{grid-template-columns:1fr!important;gap:14px!important}
-    div[style*="repeat(4,1fr)"]{grid-template-columns:1fr 1fr!important;gap:10px!important}
-    div[style*="1fr 1.1fr"],
-    div[style*="0.95fr 1.05fr"],
-    div[style*="1.05fr 0.95fr"]{grid-template-columns:1fr!important;gap:24px!important}
+    .grid-3{grid-template-columns:1fr!important;gap:14px!important}
+    .grid-4{grid-template-columns:1fr 1fr!important;gap:10px!important}
+    .grid-hero,.grid-2,.area-box{grid-template-columns:1fr!important;gap:24px!important}
     #hero-h1{font-size:30px!important;letter-spacing:-.2px!important;line-height:1.1!important}
     header nav a[href^="#"]{display:none!important}
     body{padding-bottom:80px}
     #mobcta{display:flex!important}
     section{padding-left:18px!important;padding-right:18px!important}
-    /* hero image height */
+    /* image heights */
     image-slot[id="hero"]{height:300px!important}
-    /* hero badge */
-    #hero-badge{left:8px!important;right:8px!important;bottom:14px!important;max-width:none!important;width:auto!important}
+    image-slot[id="nature"]{height:300px!important}
+    /* hero badge — keep inside frame */
+    #hero-badge{left:10px!important;right:10px!important;bottom:12px!important;max-width:none!important;width:auto!important}
     /* pricing: reset lift, add accent border */
-    div[style*="translateY(-8px)"]{transform:none!important;box-shadow:0 0 0 2px #C97A54,0 12px 30px rgba(57,54,45,0.22)!important}
+    .price-pop{transform:none!important;box-shadow:0 0 0 2px #C97A54,0 12px 30px rgba(57,54,45,0.22)!important}
     /* heading sizes */
     h2{font-size:26px!important;line-height:1.18!important}
-    /* footer CTA padding */
-    div[style*="padding:72px 40px"]{padding:44px 22px!important}
-    /* area layanan padding */
-    div[style*="padding:48px 44px"]{padding:28px 18px!important}
+    #hero-h1{font-size:30px!important}
+    /* big content cards padding */
+    .cta-box{padding:44px 22px!important}
+    .area-box{padding:28px 18px!important}
     /* map height */
     iframe[title*="Peta"]{height:220px!important}
     /* hero section */
-    section[id="top"]{padding-top:32px!important;padding-bottom:20px!important}
-    /* section "kenapa" */
-    section[style*="background:#F2EAD9"]{padding:44px 18px!important;margin-top:24px!important}
+    section[id="top"]{padding-top:28px!important;padding-bottom:16px!important}
+    /* tinted sections padding */
+    .sect-tint{padding:44px 18px!important}
     /* footer */
     footer{padding:36px 18px 30px!important;flex-direction:column!important;text-align:center!important;gap:10px!important}
     /* gallery image height */
-    div[style*="repeat(4,1fr)"] image-slot{height:160px!important}
+    .grid-4 image-slot{height:160px!important}
   }
 </style>
 </helmet>
@@ -154,7 +151,7 @@
 <section id="top" style="max-width:1180px;margin:0 auto;padding:64px 28px 40px;position:relative">
   <div class="blob" style="position:absolute;top:-40px;right:-60px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(124,138,110,0.22),rgba(124,138,110,0) 70%);filter:blur(8px);z-index:0;pointer-events:none"></div>
   <div class="blob-alt" style="position:absolute;bottom:-30px;left:-70px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(201,122,84,0.16),rgba(201,122,84,0) 70%);filter:blur(8px);z-index:0;pointer-events:none"></div>
-  <div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:52px;align-items:center;position:relative;z-index:1">
+  <div class="grid-hero" style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:52px;align-items:center;position:relative;z-index:1">
     <div id="hero-left">
       <div style="display:inline-flex;align-items:center;gap:9px;background:rgba(124,138,110,0.13);color:#5E6C4F;padding:7px 15px;border-radius:100px;font-size:13px;font-weight:600;letter-spacing:0.2px;margin-bottom:24px">
         <span style="width:6px;height:6px;border-radius:50%;background:#7C8A6E;animation:breathe 3s ease-in-out infinite"></span>
@@ -187,8 +184,8 @@
 </section>
 
 <!-- ============ KENAPA DI ALAM / PRIVATE ============ -->
-<section style="background:#F2EAD9;padding:76px 28px;margin-top:40px">
-  <div class="reveal" style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:0.95fr 1.05fr;gap:56px;align-items:center">
+<section class="sect-tint" style="background:#F2EAD9;padding:76px 28px;margin-top:40px">
+  <div class="reveal grid-2" style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:0.95fr 1.05fr;gap:56px;align-items:center">
     <image-slot id="nature" src="uploads/WhatsApp%20Image%202026-07-01%20at%2019.48.49%20(2).jpeg" style="width:100%;height:480px" shape="rounded" radius="24" placeholder="Foto sesi di alam"></image-slot>
     <div>
       <span style="font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#C97A54">Positioning Kami</span>
@@ -210,7 +207,7 @@
     <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:42px;line-height:1.12;margin:14px 0 14px;color:#39362D">Tubuh yang siap, hati yang tenang</h2>
     <p style="font-size:17px;line-height:1.6;color:#6E685C;margin:0">Prenatal yoga membantu Bunda melewati kehamilan dengan lebih nyaman dan percaya diri menyambut persalinan.</p>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+  <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
     <div class="c-card" style="background:#fff;border:1px solid rgba(124,138,110,0.14);border-radius:20px;padding:30px 26px">
       <span style="width:46px;height:46px;border-radius:13px;background:#F0E3D8;display:flex;align-items:center;justify-content:center;margin-bottom:18px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C97A54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 6.6a5 5 0 0 0-7-.2l-1.8 1.7-1.8-1.7a5 5 0 0 0-7 7.2l8.8 8.6 8.8-8.6a5 5 0 0 0 0-7Z"/></svg></span>
       <h3 style="font-size:18px;font-weight:700;margin:0 0 8px;color:#39362D">Meredakan nyeri & tegang</h3>
@@ -250,7 +247,7 @@
     <span style="font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#C97A54">Galeri</span>
     <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:38px;line-height:1.12;margin:12px 0 0;color:#39362D">Momen dari sesi kami</h2>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1040px;margin:0 auto">
+  <div class="grid-4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1040px;margin:0 auto">
     <image-slot id="gal1" src="uploads/WhatsApp%20Image%202026-07-01%20at%2019.48.49.jpeg" style="width:100%;height:320px" shape="rounded" radius="18" placeholder="Foto sesi"></image-slot>
     <image-slot id="gal2" src="uploads/WhatsApp%20Image%202026-07-01%20at%2019.49.40.jpeg" style="width:100%;height:320px" shape="rounded" radius="18" placeholder="Foto sesi"></image-slot>
     <image-slot id="gal3" src="uploads/WhatsApp%20Image%202026-07-01%20at%2019.52.05.jpeg" style="width:100%;height:320px" shape="rounded" radius="18" placeholder="Foto sesi"></image-slot>
@@ -259,13 +256,13 @@
 </section>
 
 <!-- ============ TESTIMONI ============ -->
-<section id="testimoni" style="background:#F2EAD9;padding:80px 28px">
+<section id="testimoni" class="sect-tint" style="background:#F2EAD9;padding:80px 28px">
   <div style="max-width:1180px;margin:0 auto">
     <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto 46px">
       <span style="font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#C97A54">Cerita Bunda</span>
       <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:42px;line-height:1.12;margin:14px 0 0;color:#39362D">Dipercaya para Bunda di Bogor</h2>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+    <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
       <div class="c-card" style="background:#fff;border-radius:20px;padding:30px 28px;display:flex;flex-direction:column">
         <div class="star-row" style="display:flex;gap:3px;margin-bottom:16px"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
         <p style="font-size:16px;line-height:1.65;color:#4A473E;margin:0 0 22px;flex:1">"Sesinya bikin saya jauh lebih rileks. Napas yang diajarkan benar-benar kepakai pas persalinan. Nggak nyangka bisa setenang itu."</p>
@@ -292,7 +289,7 @@
     <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:42px;line-height:1.12;margin:14px 0 14px;color:#39362D">Pilih yang paling pas untuk Bunda</h2>
     <p style="font-size:16px;line-height:1.6;color:#6E685C;margin:0">Semua paket adalah sesi private di rumah Anda. Harga bisa menyesuaikan jarak lokasi.</p>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch">
+  <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch">
     <div class="c-card" style="background:#fff;border:1px solid rgba(124,138,110,0.18);border-radius:22px;padding:34px 30px;display:flex;flex-direction:column">
       <div style="font-size:15px;font-weight:700;color:#5E6C4F;margin-bottom:6px">Sesi Perkenalan</div>
       <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;color:#39362D;line-height:1">Rp150<span style="font-size:20px;color:#8A8375">rb</span></div>
@@ -304,7 +301,7 @@
       </div>
       <a href="{{ waLink }}" target="_blank" rel="noopener" class="btn-tap" style="text-align:center;background:transparent;color:#C97A54;border:1.5px solid #C97A54;padding:13px;border-radius:100px;font-weight:600;font-size:15px;text-decoration:none">Booking Sesi Ini</a>
     </div>
-    <div class="c-card" style="background:#39362D;border-radius:22px;padding:34px 30px;display:flex;flex-direction:column;position:relative;box-shadow:0 22px 50px rgba(57,54,45,0.28);transform:translateY(-8px)">
+    <div class="c-card price-pop" style="background:#39362D;border-radius:22px;padding:34px 30px;display:flex;flex-direction:column;position:relative;box-shadow:0 22px 50px rgba(57,54,45,0.28);transform:translateY(-8px)">
       <div style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#C97A54;color:#fff;font-size:12px;font-weight:700;letter-spacing:0.5px;padding:6px 15px;border-radius:100px">PALING DIPILIH</div>
       <div style="font-size:15px;font-weight:700;color:#D9C7A8;margin-bottom:6px">Paket Persiapan Persalinan</div>
       <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;color:#fff;line-height:1">Rp960<span style="font-size:20px;color:#B7AE9A">rb</span></div>
@@ -334,7 +331,7 @@
 
 <!-- ============ AREA LAYANAN ============ -->
 <section style="max-width:1180px;margin:0 auto;padding:50px 28px">
-  <div class="reveal" style="background:#E4E8DC;border-radius:26px;padding:48px 44px;display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center">
+  <div class="reveal area-box" style="background:#E4E8DC;border-radius:26px;padding:48px 44px;display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center">
     <div>
       <span style="font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#5E6C4F">Area Layanan</span>
       <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:38px;line-height:1.14;margin:12px 0 14px;color:#39362D">Melayani Bogor & sekitarnya</h2>
@@ -374,7 +371,7 @@
 
 <!-- ============ FOOTER CTA ============ -->
 <section style="max-width:1180px;margin:40px auto 0;padding:0 28px">
-  <div class="reveal" style="background:#39362D;border-radius:30px;padding:72px 40px;text-align:center;position:relative;overflow:hidden">
+  <div class="reveal cta-box" style="background:#39362D;border-radius:30px;padding:72px 40px;text-align:center;position:relative;overflow:hidden">
     <div class="blob" style="position:absolute;top:-60px;right:-40px;width:220px;height:220px;border-radius:50%;background:rgba(124,138,110,0.28)"></div>
     <div class="blob-alt" style="position:absolute;bottom:-70px;left:-30px;width:180px;height:180px;border-radius:50%;background:rgba(201,122,84,0.22)"></div>
     <div style="position:relative;z-index:1;max-width:600px;margin:0 auto">
